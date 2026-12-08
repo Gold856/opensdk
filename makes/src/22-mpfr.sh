@@ -27,6 +27,10 @@ fi
 rm -rf "${BUILD_DIR}/mpfr-build" "${BUILD_DIR}/mpfr-install"
 mkdir "${BUILD_DIR}/mpfr-build" "${BUILD_DIR}/mpfr-install"
 
+CFLAGS="$CFLAGS -flto=auto -Wno-error"
+CXXFLAGS="$CXXFLAGS -flto=auto -Wno-error"
+LDFLAGS="$LDFLAGS -flto=auto"
+
 xcd "${BUILD_DIR}/mpfr-build"
 process_background "Configuring mpfr" \
     "$DOWNLOAD_DIR/gcc-${V_GCC}/mpfr/configure" \

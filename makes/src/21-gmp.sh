@@ -35,6 +35,10 @@ if [ "${WPI_HOST_TUPLE}" = "x86_64-apple-darwin" ]; then
     EXTRA_FLAGS="--disable-assembly"
 fi
 
+CFLAGS="$CFLAGS -flto=auto -Wno-error"
+CXXFLAGS="$CXXFLAGS -flto=auto -Wno-error"
+LDFLAGS="$LDFLAGS -flto=auto"
+
 xcd "${BUILD_DIR}/gmp-build"
 process_background "Configuring GMP" \
     "$DOWNLOAD_DIR/gmp-${V_GMP}/configure" \

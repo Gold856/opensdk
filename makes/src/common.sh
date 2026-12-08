@@ -22,9 +22,9 @@
 export CFLAGS="$CFLAGS -g -O2"
 export CXXFLAGS="$CXXFLAGS -g -O2"
 
-export FFLAGS_FOR_TARGET="-g -O2"
-export CFLAGS_FOR_TARGET="-g -O2"
-export CXXFLAGS_FOR_TARGET="-g -O2"
+export FFLAGS_FOR_TARGET="-g -O2 -flto=auto"
+export CFLAGS_FOR_TARGET="-g -O2 -flto=auto"
+export CXXFLAGS_FOR_TARGET="-g -O2 -flto=auto"
 
 BUILD_TUPLE="${WPI_BUILD_TUPLE}"
 HOST_TUPLE="${WPI_HOST_TUPLE}"
